@@ -55,8 +55,8 @@ A vanilla GPT-3.5 call returns "Sundar Pichai" from training memory. RAG bounds 
 
 ## Knowledge Base
 
-- **Vaswani et al. (2017)** — *Attention Is All You Need* — the foundational Transformer architecture paper underlying all modern LLMs including GPT, BERT, and Claude
-
+- **Vaswani et al. (2017)** — *Attention Is All You Need* — foundational Transformer architecture
+- **Devlin et al. (2018)** — *BERT: Pre-training of Deep Bidirectional Transformers* — bidirectional language model pretraining
 ## Sample Q&A
 
 **Q: What is the attention mechanism?**

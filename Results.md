@@ -47,3 +47,32 @@
 | 1000 | 51 | Correct but verbose | Introduces adjacent content as noise |
 
 **Conclusion:** For dense academic text like research papers, chunk size 500 with 50-token overlap best approximates the natural semantic unit (paragraph). Smaller chunks lose surrounding context needed for nuanced answers. Larger chunks dilute retrieval precision by bundling multiple concepts into a single retrievable unit.
+
+---
+
+## Multi-Document Retrieval — BERT + Attention Is All You Need
+
+**Knowledge base extended to two papers:**
+- Vaswani et al. (2017) — Attention Is All You Need
+- Devlin et al. (2018) — BERT: Pre-training of Deep Bidirectional Transformers
+
+**Total chunks at chunk size 500:** 294 across both documents
+
+---
+
+**Q: What is the difference between BERT and the original Transformer?**
+> BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers, while the original Transformer does not have this bidirectional capability.
+
+**Q: How does BERT use attention differently than the Transformer?**
+> BERT fine-tunes the pre-trained model with a simple classification layer added, while the original Transformer uses a feature-based approach where fixed features are extracted from the pre-trained model.
+
+**Q: What problem does BERT solve that the original Transformer does not?**
+> BERT solves the unidirectionality constraint by using a masked language model pre-training objective, allowing it to condition on both left and right context in all layers.
+
+**Q: What is masked language modeling?**
+> A pre-training objective where a percentage of input tokens are randomly masked, and the model is trained to predict those masked tokens.
+
+**Q: How does positional encoding work in the Transformer?**
+> Positional encodings are added to the input embeddings at the bottoms of the encoder and decoder stacks. They have the same dimension as the embeddings and provide information about the relative or absolute position of tokens in the sequence.
+
+**Observation:** The pipeline correctly identified which paper to retrieve from for each question without any explicit routing logic — FAISS similarity search alone was sufficient to separate BERT-specific and Transformer-specific concepts. This demonstrates that semantic embedding captures paper-level domain boundaries naturally.
