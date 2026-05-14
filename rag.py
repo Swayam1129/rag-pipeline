@@ -8,12 +8,11 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
 
 load_dotenv()
-
-print("Loading PDF...")
-loader = PDFMinerLoader("docs.pdf")
-pages = loader.load()
+print("Loading PDFs...")
+loader1 = PDFMinerLoader("docs.pdf")
+loader2 = PDFMinerLoader("bert.pdf")
+pages = loader1.load() + loader2.load()
 print(f"Loaded {len(pages)} pages")
-
 print("Splitting into chunks...")
 splitter = RecursiveCharacterTextSplitter(
     chunk_size=500,

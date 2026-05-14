@@ -1,0 +1,72 @@
+## Research Question
+
+How does chunk size affect retrieval precision and answer quality in a RAG pipeline over dense academic text?
+
+### Experiment Results
+
+| Chunk Size | Chunks Created | Observation |
+|------------|----------------|-------------|
+| 200 | 306 | Fragments too small — vague answers, missing technical detail |
+| 500 | 110 | Best overall — matches natural paragraph boundaries of the paper |
+| 1000 | 51 | Correct but verbose — adjacent content dilutes retrieval signal |
+
+**Finding:** Chunk size 500 with 50-token overlap performed best for dense academic text. It approximates the natural semantic unit of a research paper (the paragraph). Chunk 200 retrieved context-starved fragments. Chunk 1000 bundled multiple concepts into one retrievable unit, reducing precision.
+
+## Hallucination Test
+
+Asked: "Who is the CEO of Google?" — not present in the source document.
+
+Pipeline responded: "Based on the context provided, there is no information about who the CEO of Google is."
+
+A vanilla GPT-3.5 call returns "Sundar Pichai" from training memory. RAG bounds responses strictly to retrieved evidence, not parametric memory.
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| PDF Loading | LangChain PDFMinerLoader |
+| Text Splitting | RecursiveCharacterTextSplitter |
+| Embeddings | OpenAI text-embedding-ada-002 |
+| Vector Store | FAISS (Facebook AI Similarity Search) |
+| LLM | GPT-3.5-turbo |
+| Orchestration | LangChain LCEL |
+
+## Knowledge Base
+
+- **Vaswani et al. (2017)** — *Attention Is All You Need* — the foundational Transformer architecture paper underlying all modern LLMs including GPT, BERT, and Claude
+
+## Sample Q&A
+
+**Q: What is the attention mechanism?**
+> The attention mechanism maps a query and a set of key-value pairs to an output computed as a weighted sum of the values, where weights are determined by a compatibility function between the query and keys.
+
+**Q: How does multi-head attention work and why is it better than single attention?**
+> Multi-head attention works by linearly projecting queries, keys, and values multiple times with different learned projections, performing attention in parallel on each projected version, then concatenating results. This allows the model to jointly attend to information from different representation subspaces at different positions — something single-head attention inhibits by averaging.
+
+**Q: Who is the CEO of Google?**
+> Based on the context provided, there is no information about who the CEO of Google is.
+
+## What I'd Do Next
+
+- Benchmark retrieval precision@k with ground-truth Q&A pairs
+- Compare OpenAI embeddings vs local sentence-transformers for cost vs quality tradeoff
+- Add a LangChain agent layer for dynamic retrieval decisions
+- Extend knowledge base to BERT and RLHF papers for cross-paper retrieval
+- Explore DeepSpeed for faster inference at scale
+
+## Setup
+
+```bash
+git clone https://github.com/Swayam1129/rag-pipeline.git
+cd rag-pipeline
+python3 -m venv venv
+source venv/bin/activate
+pip install torch langchain langchain-community langchain-openai openai faiss-cpu pdfminer.six langchain-text-splitters
+echo "OPENAI_API_KEY=your-key-here" > .env
+cp your-paper.pdf docs.pdf
+python3 rag.py
+```
+
+## Why I Built This
+
+To understand how retrieval-augmented generation differs from pure parametric LLM inference — a core distinction in modern LLM deployment and a key research area in LLM reasoning systems.
