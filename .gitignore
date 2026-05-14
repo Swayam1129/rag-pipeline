@@ -1,0 +1,19 @@
+# API keys and secrets
+.env
+
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Mac system files
+.DS_Store
+
+# PDF documents (large files, not needed in repo)
+*.pdf
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/

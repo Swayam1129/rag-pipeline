@@ -83,7 +83,7 @@ git clone https://github.com/Swayam1129/rag-pipeline.git
 cd rag-pipeline
 python3 -m venv venv
 source venv/bin/activate
-pip install torch langchain langchain-community langchain-openai openai faiss-cpu pdfminer.six langchain-text-splitters
+pip install -r requirements.txt
 echo "OPENAI_API_KEY=your-key-here" > .env
 cp your-paper.pdf docs.pdf
 python3 rag.py
@@ -92,3 +92,10 @@ python3 rag.py
 ## Why I Built This
 
 To understand how retrieval-augmented generation differs from pure parametric LLM inference — a core distinction in modern LLM deployment and a key research area in LLM reasoning systems.
+
+## References
+
+- Vaswani et al. (2017) — [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
+- [LangChain Documentation](https://python.langchain.com)
+- [FAISS by Facebook AI Research](https://github.com/facebookresearch/faiss)
+- [OpenAI API](https://platform.openai.com/docs)
