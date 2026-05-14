@@ -1,3 +1,25 @@
+# RAG Pipeline — Retrieval-Augmented Generation over LLM Research Papers
+
+A retrieval-augmented generation (RAG) system built from scratch in Python that enables grounded question-answering over academic research papers. Built to explore how chunk size and retrieval strategy affect LLM reasoning quality.
+
+## What This Project Does
+
+Large language models hallucinate. When asked a question they don't know, they generate a confident but incorrect response from training memory rather than facts.
+
+This pipeline solves that by grounding responses in retrieved document context:
+
+1. Research papers are loaded and split into overlapping text chunks
+2. Each chunk is converted into a dense vector embedding using OpenAI's embedding model
+3. Embeddings are indexed in FAISS for fast similarity search
+4. At query time, the top-3 most semantically similar chunks are retrieved
+5. Retrieved chunks are injected into a prompt alongside the question
+6. GPT-3.5-turbo generates an answer grounded only in the retrieved context
+
+If the answer isn't in the document, the system says so — it does not hallucinate.
+
+## Architecture
+User Query → OpenAI Embeddings → FAISS Similarity Search → Context + Prompt → GPT-3.5-turbo → Grounded Answer
+
 ## Research Question
 
 How does chunk size affect retrieval precision and answer quality in a RAG pipeline over dense academic text?
